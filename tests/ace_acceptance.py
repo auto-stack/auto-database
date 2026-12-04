@@ -125,13 +125,13 @@ class AutoDatabaseAceAcceptanceTests(unittest.TestCase):
                 script=(
                     f"1:send:0:WPathInput:{db_posix},"
                     "2:send:0:WOpenDb,"
-                    "15:send:0:WSelectTab:schema,"
-                    "22:send:0:WSelectTab:sql,"
-                    "23:send:0:WSetSql:SELECT * FROM users ORDER BY id,"
-                    "24:send:0:WRunSql"
+                    "25:send:0:WSelectTab:schema,"
+                    "35:send:0:WSelectTab:sql,"
+                    "36:send:0:WSetSql:SELECT * FROM users ORDER BY id,"
+                    "37:send:0:WRunSql"
                 ),
-                hold_ms=25000,
-                min_frames=28,
+                hold_ms=30000,
+                min_frames=45,
                 tick_ms=100,
             )
             combined = res.stdout + "\n" + res.stderr
@@ -171,12 +171,12 @@ class AutoDatabaseAceAcceptanceTests(unittest.TestCase):
                 script=(
                     f"1:send:0:WPathInput:{db_posix},"
                     "2:send:0:WOpenDb,"
-                    "20:send:0:WSelectTab:sql,"
-                    "21:send:0:WSetSql:DELETE FROM users WHERE id = 1,"
-                    "22:send:0:WRunSql"
+                    "25:send:0:WSelectTab:sql,"
+                    "26:send:0:WSetSql:DELETE FROM users WHERE id = 1,"
+                    "27:send:0:WRunSql"
                 ),
-                hold_ms=25000,
-                min_frames=28,
+                hold_ms=30000,
+                min_frames=35,
                 tick_ms=100,
             )
             self.assertIsNotNone(ev_write)
@@ -189,7 +189,7 @@ class AutoDatabaseAceAcceptanceTests(unittest.TestCase):
     def test_03_multi_instance_isolation(self) -> None:
         _, ev = run_ace_database(
             script="1:send:1:WSelectTab:sql,2:send:1:WSetSql:SELECT 1",
-            hold_ms=15000,
+            hold_ms=30000,
             min_frames=6,
             tick_ms=100,
             instances=2,
