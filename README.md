@@ -53,3 +53,11 @@ AutoOS 通过 [`apps/auto-database`](https://github.com/auto-stack/auto-os/tree/
   （无 dark_mode 位，静态 light 保现默认语义）；`use themes.themes: Auto`
   注册收集链（C-11 合同）。数据内容/DDL/查询结果不随主题染色；隔离
   SQLite 副本只读消费与原拒写门原样。
+
+## ACE 验收（PLAN-064 / B-A25）
+
+```sh
+python -m unittest tests/ace_acceptance.py -v
+```
+
+覆盖真实 SQLite 临时库打开（`/api/db/open` / `objects` / `columns` / `table-data`）、Schema 切换与只读 SQL 查询、写 SQL 拒绝与缺失文件报错、双实例隔离以及 `AUTO_UI_ENGINE=vm` 拒绝。

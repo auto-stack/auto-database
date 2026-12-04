@@ -90,7 +90,7 @@ store DbStore {
                 .open_err = "empty_path"
                 .connected = false
             } else {
-                var m FileMeta = db_open(p)
+                var m FileMeta = db_open(p).await
                 if m.ok {
                     .connected = true
                     .db_path = p
@@ -98,7 +98,7 @@ store DbStore {
                     .table_count = m.tables
                     .view_count = m.views
                     .index_count = m.indexes
-                    var l ObjectList = db_objects(p)
+                    var l ObjectList = db_objects(p).await
                     if l.ok {
                         .objects = l.objects
                         .RebuildTree()
@@ -247,7 +247,7 @@ store DbStore {
 
         .LoadTable -> {
             if .db_path != "" {
-            var cl ColumnList = db_columns(.db_path, .activeTable)
+            var cl ColumnList = db_columns(.db_path, .activeTable).await
             if !cl.ok {
                 .colNames = []
                 .vVals = []
@@ -273,7 +273,7 @@ store DbStore {
                 }
                 .colNames = labels
                 var nc int = cl.columns.len()
-                var r TableData = db_table_data(.db_path, .activeTable, .page, .pageSize, .sortCol, .sortDir, .searchKw)
+                var r TableData = db_table_data(.db_path, .activeTable, .page, .pageSize, .sortCol, .sortDir, .searchKw).await
                 if r.ok {
                     var rowsL List = []
                     var ri int = 0
@@ -322,7 +322,7 @@ store DbStore {
 
         .LoadSchema -> {
             if .db_path != "" {
-            var si SchemaInfo = db_schema(.db_path, .activeTable)
+            var si SchemaInfo = db_schema(.db_path, .activeTable).await
             if si.ok {
                 .schemaTtype = si.ttype
                 .schemaDdl = si.ddl
@@ -332,7 +332,7 @@ store DbStore {
                 .schemaDdl = ""
                 .schema_err = si.err_code + ": " + si.err_detail
             }
-            var il IndexList = db_indexes(.db_path, .activeTable)
+            var il IndexList = db_indexes(.db_path, .activeTable).await
             if il.ok {
                 var names []str = []
                 var i int = 0
@@ -349,7 +349,7 @@ store DbStore {
             } else {
                 .schemaIdx = []
             }
-            var sc2 ColumnList = db_columns(.db_path, .activeTable)
+            var sc2 ColumnList = db_columns(.db_path, .activeTable).await
             if sc2.ok {
                 .schemaCols = sc2.columns
             } else {
@@ -440,7 +440,7 @@ store DbStore {
                 .sqlStatus = "error"
                 .sqlErr = "未打开数据库"
             } else {
-            var r QueryResult = db_query(.db_path, .sqlInput)
+            var r QueryResult = db_query(.db_path, .sqlInput).await
             if r.ok {
                 var nc int = r.ncols
                 var heads []str = []
