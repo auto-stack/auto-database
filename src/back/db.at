@@ -507,7 +507,7 @@ pub fn table_data(path str, tname str, page int, page_size int, sort_col str, so
         var parts str = ""
         var i int = 0
         while i < cols.len() {
-            var cnw str = cols[i].name
+            var cnw str = cols[i].name.clone()
             var one str = ident(cnw) + " LIKE " + pat + " ESCAPE '\\'"
             if parts == "" {
                 parts = one
@@ -561,7 +561,7 @@ pub fn table_data(path str, tname str, page int, page_size int, sort_col str, so
     var pairs str = ""
     var ci int = 0
     while ci < cols.len() {
-        var cn str = cols[ci].name
+        var cn str = cols[ci].name.clone()
         var pair str = ident(cn) + ", " + ident(cn) + " IS NULL"
         if pairs == "" {
             pairs = pair
